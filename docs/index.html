@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIST ATB1 contact-model benchmark — reports</title>
+<style>
+body{margin:0;background:#0e1217;color:#e6ecf3;font:16px/1.8 -apple-system,"Noto Sans CJK SC","PingFang SC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:#8a97a6;font-size:14px;margin-bottom:22px}
+a.card{display:block;text-decoration:none;color:inherit;background:#161b22;border:1px solid #26303c;border-radius:12px;padding:14px 18px;margin:10px 0}
+a.card:hover{border-color:#3d7eea}
+a.card b{color:#9fcbff;font-size:17px}
+a.card span{display:block;color:#a9b6c5;font-size:13.5px;margin-top:2px}
+a{color:#7fb5ff}
+</style></head><body><div class="wrap">
+<h1>NIST ATB1 contact-model benchmark</h1>
+<div class="sub">软接触 vs barrier 硬接触 · 4 mm 销 / 0.104 mm 间隙 · MuJoCo 4.1 / Newton · <a href="https://github.com/chenzx1300/nist-atb1-contact-bench">code on GitHub</a></div>
+
+<a class="card" href="from_scratch_summary.html"><b>★★ 逐场景报告：评测是什么 → 方法差在哪 → 视频 → 为什么好</b><span>S1 刚性偏移 / S2 倾斜 / S3 顺应 / S4 自由抓取 / S5 rj45 / S6 密封条 / S7 Newton d̂；每个场景都按同一 4 步写</span></a>
+<a class="card" href="flex_seal_research.html"><b>★ 调研：车门密封条/密封圈 装配评测集 + 刚-柔求解器</b><span>0 个公开密封条/密封圈仿真 benchmark；可借 CASE 2024 gasket-assembly；CPU 唯一 0 穿透刚-柔路线 = Newton DAT；MuJoCo 4.1 ipc 边界确认</span></a>
+<a class="card" href="results_videos.html"><b>★ 结果对比（带视频）＋ 需要你定的 3 件事</b><span>8 段视频并排：软 vs barrier、三求解器、1° 倾斜、顺应、L2、rj45、密封条；三项决策与理由</span></a>
+<a class="card" href="ab_results_report.html"><b>★ A+B 落地汇报（Newton d̂ 穿透表 · λ 单位 · 密封条拆解）</b><span>d̂ 20→8 mm：7926→1263 µm；d̂≤7mm NaN；静态面 737→0，压头 496 不归 IPC</span></a>
+<a class="card" href="overall_report.html"><b>★ 整体汇报（结论 · 缺口 · 下一步）</b><span>一页纸结论 + 5 张证据表 + 好坏结论 + 待办 + 选项与推荐</span></a>
+<a class="card" href="flex_step3_report.html"><b>⓪″ 柔体第三步（W6）：d̂ barrier 写进 Newton VBD 内核</b><span>+42/−1 行、默认关；law 数值验证（d̂=0.1mm 在 0.1mm 处发散）；布兜例子 d̂=0.1mm 会 NaN 的原因</span></a>
+<a class="card" href="flex_step2_report.html"><b>⓪′ 柔性体第二步（W3+W4）：soft_seal_insert v0 + Newton d̂ barrier 提案 + 视频对比与好坏结论</b><span>自建柔性密封条压装 v0；压头软接触污染、ipc 只覆盖 flex↔静止几何；d̂ 解耦 barrier 数值</span></a>
+<a class="card" href="flex_step1_report.html"><b>⓪ 柔性体第一步（W1+W2）：MuJoCo 4.1 IPC 模式 vs 默认 flex 接触（RJ45 卡扣）+ Newton 小半径探针</b><span>默认 flex 接触穿透 582 µm / 力峰 35 N；IPC 模式 0.52 ms/步、d.contact 为空改读 flexvert_lambda</span></a>
+<a class="card" href="paper_rigid_report.html"><b>① 刚体夹持 + 装配验证报告（论文式简报）</b><span>背景 / 调研（罚函数·LCP·barrier·VBD·NeDO·ADMM）/ 方法 / 评测 / 结果 / 讨论 + 动画</span></a>
+<a class="card" href="flexible_industry_report.html"><b>② 柔性体（车门密封垫）学术前沿 + 谋先飞 / 51 + 我们的改进点</b><span>NeDO、CMAME barrier、Motphys (MotrixSim/MotrixBench)、51WORLD AperOne；评测 / 算法 / 任务包三条路线</span></a>
+<a class="card" href="flexible_body_report.html"><b>③ 柔性体评测集扫描 + Newton / MuJoCo 实测探针</b><span>MuJoCo 4.1 2D IPC 模式、Newton VBD log barrier 只在穿透 > r/2 才生效</span></a>
+<a class="card" href="benchmark_options.html"><b>④ 刚体装配评测集选择</b><span>FINEST (主) · QBIT (指标) · GAUGE 批判性评估 · MANISkill3 / AssembleBench / CRISP</span></a>
+<a class="card" href="evaluation_plan.html"><b>⑤ 评测方案 v1</b><span>G0–G3 门、指标、预算</span></a>
+<a class="card" href="g0_ab_report.html"><b>⑥ G0 进度：1° 倾角 + 柔顺夹持（A）与 R1/R2 勘查（B）</b><span>32 格扫描、R3 显式 barrier 在柔顺夹持下发散</span></a>
+<a class="card" href="g0_next_step.html"><b>⑦ G0 清单与路线</b><span>还差哪几项、三条路的取舍</span></a>
+<a class="card" href="newton_solvers_explained.html"><b>⑧ Newton / MuJoCo 求解器第一性原理</b><span>9 个求解器、软约束、PGS/CG/Newton、XPBD/VBD/MPM…、3 个数值实验</span></a>
+<a class="card" href="decision_report.html"><b>⑨ 选题决策报告</b><span>为什么选 NIST ATB1 + barrier 方向</span></a>
+</div></body></html>

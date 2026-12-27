@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the repository."
+title: "flex-contact-bench: deformable / flexible-body contact benchmark (MuJoCo flex, Newton VBD)"
+type: software
+repository-code: "https://github.com/chenzx1300/flex-contact-bench"
+license: Apache-2.0

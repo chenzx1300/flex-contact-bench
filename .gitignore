@@ -1,0 +1,7 @@
+.venv/
+.venv-*/
+newton/
+__pycache__/
+*.pyc
+MUJOCO_LOG.TXT
+docs/videos/_frames_*/
